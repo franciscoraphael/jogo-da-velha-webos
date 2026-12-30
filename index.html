@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Velha - LG webOS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen" aria-label="Jogo da Velha para TV LG webOS">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">LG webOS TV</span>
+        <span class="subtitle-inline">Hello World &middot; Jogo da Velha</span>
+      </div>
+      <span class="clock" id="clock">--:--</span>
+    </header>
+
+    <section class="layout">
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="Tabuleiro 3 por 3">
+          <button class="cell focusable" data-index="0" type="button" aria-label="Casa 1"></button>
+          <button class="cell focusable" data-index="1" type="button" aria-label="Casa 2"></button>
+          <button class="cell focusable" data-index="2" type="button" aria-label="Casa 3"></button>
+          <button class="cell focusable" data-index="3" type="button" aria-label="Casa 4"></button>
+          <button class="cell focusable" data-index="4" type="button" aria-label="Casa 5"></button>
+          <button class="cell focusable" data-index="5" type="button" aria-label="Casa 6"></button>
+          <button class="cell focusable" data-index="6" type="button" aria-label="Casa 7"></button>
+          <button class="cell focusable" data-index="7" type="button" aria-label="Casa 8"></button>
+          <button class="cell focusable" data-index="8" type="button" aria-label="Casa 9"></button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="status-card" role="status" aria-live="polite">
+          <p class="status-label">Status</p>
+          <p class="status-text" id="status">Vez do jogador <span class="mark-x">X</span></p>
+          <p class="meta">
+            Modo atual: <strong id="current-mode">2 Jogadores</strong> &middot;
+            Última tecla: <code id="last-key">nenhuma</code>
+          </p>
+        </div>
+
+        <div class="scoreboard" aria-label="Placar">
+          <div class="score-box score-x">
+            <span class="score-label">X</span>
+            <span class="score-value" id="score-x">0</span>
+          </div>
+          <div class="score-box score-draw">
+            <span class="score-label">Empates</span>
+            <span class="score-value" id="score-draw">0</span>
+          </div>
+          <div class="score-box score-o">
+            <span class="score-label" id="label-o">O</span>
+            <span class="score-value" id="score-o">0</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary focusable" id="btn-new" data-control="0" type="button">
+            Nova Partida
+          </button>
+          <button class="btn btn-secondary focusable" id="btn-mode" data-control="1" type="button">
+            Mudar para Contra a TV
+          </button>
+          <button class="btn btn-secondary focusable" id="btn-reset" data-control="2" type="button">
+            Zerar Placar
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="hints">
+      <span><kbd>◀</kbd><kbd>▶</kbd><kbd>▲</kbd><kbd>▼</kbd> Mover</span>
+      <span><kbd>OK</kbd> Marcar / Confirmar</span>
+      <span><kbd>Voltar</kbd> Reiniciar / Sair</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
